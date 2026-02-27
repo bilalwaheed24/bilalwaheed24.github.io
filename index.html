@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilal Waheed | DevOps Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080e1a;--bg2:#0d1526;--card:#111d35;--border:#1e3050;
+  --accent:#2563eb;--accent2:#0ea5e9;--text:#e2e8f0;--muted:#64748b;
+  --nav-bg:rgba(8,14,26,0.9);--shadow:rgba(37,99,235,0.3);
+}
+[data-theme="light"]{
+  --bg:#f0f4ff;--bg2:#e8eeff;--card:#ffffff;--border:#d1dafe;
+  --accent:#2563eb;--accent2:#0ea5e9;--text:#1e293b;--muted:#64748b;
+  --nav-bg:rgba(240,244,255,0.92);--shadow:rgba(37,99,235,0.15);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+a{color:var(--accent2);text-decoration:none;}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 1.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s;}
+nav.scrolled{box-shadow:0 4px 30px var(--shadow);}
+.nav-logo{font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:0.5rem;}
+.nav-links{display:flex;gap:0.1rem;list-style:none;}
+.nav-links a{color:var(--muted);font-size:0.78rem;font-weight:500;padding:0.35rem 0.7rem;border-radius:6px;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.03em;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(37,99,235,0.12);}
+.nav-links a.active{color:var(--accent2);}
+.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.theme-btn:hover{border-color:var(--accent);}
+.cv-btn-nav{background:linear-gradient(135deg,var(--accent),#1d4ed8);color:#fff!important;padding:0.35rem 0.9rem!important;border-radius:7px;font-size:0.78rem!important;font-weight:600!important;transition:all 0.2s;white-space:nowrap;}
+.cv-btn-nav:hover{transform:translateY(-1px);box-shadow:0 4px 16px var(--shadow);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:2rem;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(37,99,235,0.1) 0%,transparent 70%);}
+.hero-inner{display:flex;align-items:center;gap:5rem;max-width:950px;width:100%;flex-wrap:wrap;justify-content:center;}
+.hero-photo-wrap{position:relative;flex-shrink:0;}
+.hero-photo{width:210px;height:210px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 0 6px rgba(37,99,235,0.1),0 0 40px var(--shadow);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;}
+.hero-ring{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(37,99,235,0.3);animation:spin 18s linear infinite;}
+.hero-ring2{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(14,165,233,0.15);animation:spin 28s linear infinite reverse;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero-text{flex:1;min-width:280px;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.25);color:var(--accent2);padding:0.35rem 1rem;border-radius:999px;font-size:0.8rem;margin-bottom:1.25rem;font-weight:500;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:0.75rem;}
+.hero h1 .name{background:linear-gradient(135deg,var(--text) 30%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-typed{font-size:1.1rem;color:var(--accent2);min-height:1.6rem;margin-bottom:1rem;font-weight:500;}
+.cursor{animation:blink 0.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{color:var(--muted);font-size:0.95rem;margin-bottom:1.75rem;line-height:1.7;}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.btn{padding:0.7rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.88rem;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;border:none;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#1d4ed8);color:#fff;box-shadow:0 4px 20px var(--shadow);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--shadow);color:#fff;}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-2px);}
+.btn-cv{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 4px 20px rgba(5,150,105,0.3);}
+.btn-cv:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(5,150,105,0.4);color:#fff;}
+
+/* STATS */
+.stats-bar{position:relative;z-index:1;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem;}
+.stats-inner{display:flex;justify-content:center;max-width:800px;margin:0 auto;flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;text-align:center;padding:1rem 2rem;position:relative;}
+.stat+.stat::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:var(--border);}
+.stat-num{font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.stat-label{color:var(--muted);font-size:0.78rem;margin-top:0.4rem;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* SECTIONS */
+.section{padding:6rem 2rem;position:relative;z-index:1;max-width:1000px;margin:0 auto;}
+.section-head{margin-bottom:3rem;}
+.section-label{color:var(--accent2);font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-title{font-size:2rem;font-weight:800;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:0.93rem;line-height:1.8;}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;}
+.about-card h4{margin-bottom:1.25rem;font-size:0.95rem;}
+.info-row{display:flex;align-items:flex-start;gap:0.9rem;margin-bottom:1rem;font-size:0.85rem;color:var(--muted);}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent);}
+.exp-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateY(20px);transition:all 0.5s;}
+.exp-item.visible{opacity:1;transform:none;}
+.exp-dot{position:absolute;left:-2.45rem;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(37,99,235,0.2),0 0 12px rgba(37,99,235,0.4);}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all 0.3s;}
+.exp-card:hover{border-color:rgba(37,99,235,0.4);box-shadow:0 0 24px rgba(37,99,235,0.08);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.3rem;}
+.exp-role{font-weight:700;font-size:1rem;}
+.exp-date{font-size:0.75rem;color:var(--accent2);background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);padding:0.2rem 0.65rem;border-radius:999px;}
+.exp-company{color:var(--accent2);font-size:0.85rem;margin-bottom:0.9rem;}
+.exp-list{list-style:none;color:var(--muted);font-size:0.85rem;}
+.exp-list li{padding:0.25rem 0 0.25rem 1.25rem;position:relative;}
+.exp-list li::before{content:'▸';position:absolute;left:0;color:var(--accent2);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-bottom:2.5rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all 0.3s;opacity:0;transform:translateY(15px);}
+.skill-card.visible{opacity:1;transform:none;}
+.skill-card:hover{border-color:rgba(37,99,235,0.4);box-shadow:0 0 20px rgba(37,99,235,0.08);}
+.skill-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.9rem;}
+.skill-icon{font-size:1.5rem;}
+.skill-name{font-size:0.9rem;font-weight:600;}
+.skill-bar-bg{height:5px;background:rgba(128,128,128,0.15);border-radius:999px;overflow:hidden;}
+.skill-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
+.skill-pct{font-size:0.75rem;color:var(--muted);text-align:right;margin-top:0.3rem;}
+.aws-title{font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem;}
+.aws-badges{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.aws-badge{background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:#fbbf24;padding:0.3rem 0.75rem;border-radius:6px;font-size:0.78rem;font-weight:500;}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all 0.3s;opacity:0;transform:translateY(15px);position:relative;overflow:hidden;}
+.proj-card.visible{opacity:1;transform:none;}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.proj-card:hover{border-color:rgba(37,99,235,0.4);box-shadow:0 8px 30px rgba(37,99,235,0.1);transform:translateY(-4px);}
+.proj-icon{font-size:2rem;margin-bottom:0.9rem;}
+.proj-title{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+.proj-desc{color:var(--muted);font-size:0.84rem;line-height:1.7;margin-bottom:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.proj-tag{background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);color:var(--accent2);padding:0.2rem 0.6rem;border-radius:999px;font-size:0.72rem;font-weight:500;}
+
+/* CERTS */
+.cert-filters{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.cert-filter{padding:0.35rem 0.9rem;border-radius:999px;font-size:0.78rem;font-weight:500;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:transparent;transition:all 0.2s;}
+.cert-filter.active,.cert-filter:hover{background:rgba(37,99,235,0.15);border-color:var(--accent);color:var(--accent2);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:1rem;transition:all 0.3s;opacity:0;transform:scale(0.97);}
+.cert-card.visible{opacity:1;transform:scale(1);}
+.cert-card:hover{border-color:rgba(14,165,233,0.4);box-shadow:0 0 20px rgba(14,165,233,0.08);transform:translateY(-3px);}
+.cert-card.hidden{display:none;}
+.cert-badge{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);}
+.cert-name{font-size:0.85rem;font-weight:600;margin-bottom:0.2rem;}
+.cert-meta{font-size:0.75rem;color:var(--muted);}
+.cert-date{font-size:0.7rem;color:var(--accent2);margin-top:0.2rem;}
+
+/* EDUCATION */
+.edu-grid{display:grid;gap:1rem;}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;transition:all 0.3s;}
+.edu-card:hover{border-color:rgba(37,99,235,0.4);}
+.edu-deg{font-weight:700;font-size:0.95rem;}
+.edu-school{color:var(--muted);font-size:0.83rem;margin-top:0.2rem;}
+.edu-yr{background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);color:var(--accent2);padding:0.25rem 0.75rem;border-radius:999px;font-size:0.75rem;white-space:nowrap;}
+
+/* CONTACT FORM */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.contact-info{display:flex;flex-direction:column;gap:1rem;}
+.contact-info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:1rem;transition:all 0.2s;}
+.contact-info-card:hover{border-color:var(--accent2);}
+.contact-info-icon{font-size:1.4rem;}
+.contact-info-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+.contact-info-val{font-size:0.88rem;font-weight:500;}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;}
+.contact-form h3{font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;}
+.form-group{margin-bottom:1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group label{display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.05em;}
+.form-group input,.form-group textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.7rem 0.9rem;color:var(--text);font-size:0.88rem;font-family:inherit;transition:all 0.2s;outline:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1);}
+.form-group textarea{resize:vertical;min-height:110px;}
+.form-status{margin-top:0.75rem;font-size:0.85rem;display:none;padding:0.6rem 1rem;border-radius:8px;}
+.form-status.success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#22c55e;display:block;}
+.form-status.error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;display:block;}
+
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.8rem;position:relative;z-index:1;}
+
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1);}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:700px){
+  .about-grid,.hero-inner,.contact-wrap,.form-row{grid-template-columns:1fr;flex-direction:column;align-items:center;gap:1.5rem;}
+  .hero-text{text-align:center;}
+  .hero-btns{justify-content:center;}
+  .stat+.stat::before{display:none;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">BW</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="cv-btn-nav" onclick="downloadCV(event)">⬇ Download CV</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <div class="hero-ring"></div><div class="hero-ring2"></div>
+      <div class="hero-photo">
+        <img src="" alt="Bilal Waheed" onerror="this.parentElement.innerHTML='👨‍💻'">
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-badge"><span class="badge-dot"></span> Open to Opportunities</div>
+      <h1>Hi, I'm<br><span class="name">Bilal Waheed</span></h1>
+      <div class="hero-typed"><span id="typed-text"></span><span class="cursor">|</span></div>
+      <p class="hero-desc">DevOps Engineer with 1.5+ years building CI/CD pipelines, cloud infrastructure, and AI-driven systems. Passionate about automation, scalability, and clean deployments.</p>
+      <div class="hero-btns">
+        <a href="#experience" class="btn btn-primary">🚀 View My Work</a>
+        <a href="#contact" class="btn btn-outline">📬 Contact Me</a>
+        <button class="btn btn-cv" onclick="downloadCV(event)">⬇ Download CV</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num" data-target="1.5">0</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num" data-target="8">0</div><div class="stat-label">Certifications</div></div>
+    <div class="stat"><div class="stat-num" data-target="5">0</div><div class="stat-label">Roles Held</div></div>
+    <div class="stat"><div class="stat-num" data-target="8">0</div><div class="stat-label">AWS Services</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="section-head reveal"><div class="section-label">About Me</div><div class="section-title">Who I Am</div></div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>DevOps Engineer</strong> at <strong>IDRAK AI Ltd</strong>, building and maintaining CI/CD pipelines, managing cloud infrastructure, and supporting AI-driven call center systems using Vicidial, Asterisk, and Linux.</p>
+      <p>Promoted from IT Support to DevOps after strong technical performance. I work with Jenkins, Ansible, Docker, Kubernetes, and the ELK Stack to keep production systems running reliably.</p>
+      <p>Currently pursuing an <strong>EduQual Level 6 Bachelor's in Cloud Computing</strong> at Al Nafi — continuously growing in the DevOps and cloud space.</p>
+    </div>
+    <div class="about-card">
+      <h4>📬 Contact Details</h4>
+      <div class="info-row">📧 <a href="mailto:thebilalwaheed@gmail.com">thebilalwaheed@gmail.com</a></div>
+      <div class="info-row">📞 <span>+92 321 9477396</span></div>
+      <div class="info-row">💼 <a href="https://www.linkedin.com/in/bilalwaheed5354" target="_blank">linkedin.com/in/bilalwaheed5354</a></div>
+      <div class="info-row">📍 <span>Islamabad, Pakistan</span></div>
+      <div class="info-row">🌐 <span>English · Urdu · Punjabi</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="section-head reveal"><div class="section-label">Career</div><div class="section-title">Work Experience</div></div>
+  <div class="timeline">
+    <div class="exp-item"><div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">Junior DevOps Engineer</span><span class="exp-date">Jan 2025 – Present</span></div>
+        <div class="exp-company">IDRAK AI Ltd · Islamabad</div>
+        <ul class="exp-list">
+          <li>Built and maintained CI/CD pipelines on Linux using Jenkins.</li>
+          <li>Production deployments using Ansible — environment config and rollouts.</li>
+          <li>Monitored systems with ELK Stack, Prometheus, and Grafana.</li>
+          <li>Managed Docker containers and images for scalable deployments.</li>
+          <li>Worked with AWS: VPC, IAM, EC2, ELB, S3, CloudTrail, CloudWatch.</li>
+          <li>Automated tasks via Bash and Python shell scripts.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item"><div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">DevOps Intern</span><span class="exp-date">Oct 2025</span></div>
+        <div class="exp-company">Cloudlem Pvt Ltd · Islamabad</div>
+        <ul class="exp-list">
+          <li>Assisted in CI/CD pipeline setup, system monitoring, and cloud deployments.</li>
+          <li>Contributed to improving deployment workflows and automation practices.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item"><div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">IT Support Specialist</span><span class="exp-date">Aug 2024 – Mar 2025</span></div>
+        <div class="exp-company">MARS BPO · Rawalpindi</div>
+        <ul class="exp-list">
+          <li>Hardware, software, and network troubleshooting in a fast-paced call center.</li>
+          <li>Managed system configurations and enforced cybersecurity best practices.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item"><div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">Linux System Administrator</span><span class="exp-date">Oct 2024 – Jan 2025</span></div>
+        <div class="exp-company">Open Source · Remote</div>
+        <ul class="exp-list"><li>Administered Linux systems ensuring performance and reliability.</li></ul>
+      </div>
+    </div>
+    <div class="exp-item"><div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">IT Support Specialist</span><span class="exp-date">Oct 2023 – Jun 2024</span></div>
+        <div class="exp-company">READ Foundation · Azad Kashmir</div>
+        <ul class="exp-list"><li>Delivered IT support across educational facilities in Azad Kashmir.</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="section-head reveal"><div class="section-label">Expertise</div><div class="section-title">Technical Skills</div></div>
+  <div class="skills-grid">
+    <div class="skill-card" data-pct="85"><div class="skill-top"><span class="skill-icon">⚙️</span><span class="skill-name">CI/CD & Jenkins</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">85%</div></div>
+    <div class="skill-card" data-pct="80"><div class="skill-top"><span class="skill-icon">🐳</span><span class="skill-name">Docker & Containers</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">80%</div></div>
+    <div class="skill-card" data-pct="75"><div class="skill-top"><span class="skill-icon">☸️</span><span class="skill-name">Kubernetes & Helm</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">75%</div></div>
+    <div class="skill-card" data-pct="90"><div class="skill-top"><span class="skill-icon">🐧</span><span class="skill-name">Linux Administration</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">90%</div></div>
+    <div class="skill-card" data-pct="78"><div class="skill-top"><span class="skill-icon">🔧</span><span class="skill-name">Ansible</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">78%</div></div>
+    <div class="skill-card" data-pct="80"><div class="skill-top"><span class="skill-icon">☁️</span><span class="skill-name">AWS Cloud</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">80%</div></div>
+    <div class="skill-card" data-pct="72"><div class="skill-top"><span class="skill-icon">📊</span><span class="skill-name">ELK / Prometheus / Grafana</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">72%</div></div>
+    <div class="skill-card" data-pct="75"><div class="skill-top"><span class="skill-icon">🐍</span><span class="skill-name">Bash & Python</span></div><div class="skill-bar-bg"><div class="skill-bar"></div></div><div class="skill-pct">75%</div></div>
+  </div>
+  <div class="reveal" style="margin-top:1rem">
+    <div class="aws-title">AWS Services</div>
+    <div class="aws-badges">
+      <span class="aws-badge">IAM</span><span class="aws-badge">EC2</span><span class="aws-badge">S3</span>
+      <span class="aws-badge">ELB</span><span class="aws-badge">VPC</span><span class="aws-badge">CloudTrail</span>
+      <span class="aws-badge">CloudWatch</span><span class="aws-badge">Auto Scaling</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="section-head reveal"><div class="section-label">Portfolio</div><div class="section-title">Projects</div></div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-icon">🚀</div>
+      <div class="proj-title">CI/CD Pipeline Automation</div>
+      <div class="proj-desc">Built end-to-end Jenkins pipelines for multiple applications on Linux-based distributed infrastructure. Included automated testing, reporting, and alerting for build failures.</div>
+      <div class="proj-tags"><span class="proj-tag">Jenkins</span><span class="proj-tag">Linux</span><span class="proj-tag">Ansible</span><span class="proj-tag">Bash</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">☸️</div>
+      <div class="proj-title">Kubernetes Cluster Management</div>
+      <div class="proj-desc">Deployed and managed Kubernetes clusters for AI-driven application workloads. Used Helm charts for package management and k9s for real-time cluster monitoring.</div>
+      <div class="proj-tags"><span class="proj-tag">Kubernetes</span><span class="proj-tag">Helm</span><span class="proj-tag">k9s</span><span class="proj-tag">Docker</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">☁️</div>
+      <div class="proj-title">AWS Cloud Infrastructure</div>
+      <div class="proj-desc">Designed and managed cloud infrastructure on AWS including VPC networking, EC2 auto-scaling groups, S3 bucket policies, IAM roles, and CloudWatch monitoring dashboards.</div>
+      <div class="proj-tags"><span class="proj-tag">AWS</span><span class="proj-tag">EC2</span><span class="proj-tag">S3</span><span class="proj-tag">VPC</span><span class="proj-tag">IAM</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Monitoring & Observability Stack</div>
+      <div class="proj-desc">Set up full observability using ELK Stack, Prometheus, and Grafana. Created real-time dashboards for application logs, metrics, and system performance tracking.</div>
+      <div class="proj-tags"><span class="proj-tag">ELK Stack</span><span class="proj-tag">Prometheus</span><span class="proj-tag">Grafana</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">🤖</div>
+      <div class="proj-title">AI Call Center Infrastructure</div>
+      <div class="proj-desc">Supported deployment and monitoring of AI-driven VoIP call center systems at IDRAK AI. Managed Vicidial and Asterisk server integration with AI voice agents.</div>
+      <div class="proj-tags"><span class="proj-tag">Vicidial</span><span class="proj-tag">Asterisk</span><span class="proj-tag">Linux</span><span class="proj-tag">VoIP</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">🔒</div>
+      <div class="proj-title">Linux Security Hardening</div>
+      <div class="proj-desc">Applied security hardening on RedHat/Ubuntu/CentOS systems including IAM policies, firewall rules, user access controls, and CloudTrail audit logging on AWS.</div>
+      <div class="proj-tags"><span class="proj-tag">Linux</span><span class="proj-tag">CloudTrail</span><span class="proj-tag">IAM</span><span class="proj-tag">Security</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="section" id="certifications">
+  <div class="section-head reveal"><div class="section-label">Credentials</div><div class="section-title">Certifications</div></div>
+  <div class="cert-filters reveal">
+    <button class="cert-filter active" data-filter="all">All</button>
+    <button class="cert-filter" data-filter="kubernetes">Kubernetes</button>
+    <button class="cert-filter" data-filter="security">Security</button>
+    <button class="cert-filter" data-filter="devops">DevOps</button>
+    <button class="cert-filter" data-filter="ai">AI</button>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card" data-cat="kubernetes"><div class="cert-badge">☸️</div><div><div class="cert-name">Certified Kubernetes Administrator (CKA)</div><div class="cert-meta">KodeKloud</div><div class="cert-date">Feb 2026</div></div></div>
+    <div class="cert-card" data-cat="kubernetes"><div class="cert-badge">🧪</div><div><div class="cert-name">CKA Mock Exam Series</div><div class="cert-meta">KodeKloud</div><div class="cert-date">Feb 2026</div></div></div>
+    <div class="cert-card" data-cat="kubernetes"><div class="cert-badge">🚢</div><div><div class="cert-name">Kubernetes for Absolute Beginners</div><div class="cert-meta">KodeKloud</div><div class="cert-date">Feb 2026</div></div></div>
+    <div class="cert-card" data-cat="kubernetes"><div class="cert-badge">⛵</div><div><div class="cert-name">Helm for Beginners</div><div class="cert-meta">KodeKloud</div><div class="cert-date">Feb 2026</div></div></div>
+    <div class="cert-card" data-cat="devops"><div class="cert-badge">🐳</div><div><div class="cert-name">Docker for Absolute Beginners</div><div class="cert-meta">Crash Course</div><div class="cert-date">—</div></div></div>
+    <div class="cert-card" data-cat="ai"><div class="cert-badge">🤖</div><div><div class="cert-name">AI for Everyone</div><div class="cert-meta">deeplearning.ai</div><div class="cert-date">—</div></div></div>
+    <div class="cert-card" data-cat="security"><div class="cert-badge">🔐</div><div><div class="cert-name">Foundations of Cybersecurity</div><div class="cert-meta">Google / Coursera</div><div class="cert-date">—</div></div></div>
+    <div class="cert-card" data-cat="security"><div class="cert-badge">🛡️</div><div><div class="cert-name">Play It Safe: Manage Security Risks</div><div class="cert-meta">Google / Coursera</div><div class="cert-date">—</div></div></div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section" id="education">
+  <div class="section-head reveal"><div class="section-label">Academic</div><div class="section-title">Education</div></div>
+  <div class="edu-grid reveal">
+    <div class="edu-card"><div><div class="edu-deg">EduQual Level 6 – Cloud Computing (Bachelor's)</div><div class="edu-school">Al Nafi</div></div><span class="edu-yr">2024 – 2026</span></div>
+    <div class="edu-card"><div><div class="edu-deg">Intermediate – ICS</div><div class="edu-school">Read Foundation College</div></div><span class="edu-yr">2021 – 2023</span></div>
+    <div class="edu-card"><div><div class="edu-deg">Matriculation – Science</div><div class="edu-school">Read Foundation College</div></div><span class="edu-yr">2019 – 2021</span></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="section-head reveal"><div class="section-label">Get In Touch</div><div class="section-title">Contact Me</div></div>
+  <div class="contact-wrap reveal">
+    <div class="contact-info">
+      <div class="contact-info-card"><span class="contact-info-icon">📧</span><div><div class="contact-info-label">Email</div><div class="contact-info-val"><a href="mailto:thebilalwaheed@gmail.com">thebilalwaheed@gmail.com</a></div></div></div>
+      <div class="contact-info-card"><span class="contact-info-icon">📞</span><div><div class="contact-info-label">Phone</div><div class="contact-info-val">+92 321 9477396</div></div></div>
+      <div class="contact-info-card"><span class="contact-info-icon">💼</span><div><div class="contact-info-label">LinkedIn</div><div class="contact-info-val"><a href="https://www.linkedin.com/in/bilalwaheed5354" target="_blank">bilalwaheed5354</a></div></div></div>
+      <div class="contact-info-card"><span class="contact-info-icon">📍</span><div><div class="contact-info-label">Location</div><div class="contact-info-val">Islamabad, Pakistan</div></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>✉️ Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" id="fname" placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="femail" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" id="fsubject" placeholder="Job opportunity / Collaboration..."></div>
+      <div class="form-group"><label>Message</label><textarea id="fmessage" placeholder="Hi Bilal, I'd like to discuss..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="sendMessage()">🚀 Send Message</button>
+      <div class="form-status" id="formStatus"></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 Bilal Waheed · DevOps Engineer 🚀 · <a href="mailto:thebilalwaheed@gmail.com">thebilalwaheed@gmail.com</a></footer>
+
+<script>
+// PARTICLES
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+function mkPt(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+0.3,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,a:Math.random()};}
+for(let i=0;i<90;i++)pts.push(mkPt());
+function drawP(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(37,99,235,${p.a*0.5})`;ctx.fill();});
+  pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(37,99,235,${0.1*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke();}}));
+  requestAnimationFrame(drawP);
+}
+drawP();
+
+// THEME TOGGLE
+const html=document.documentElement,themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const isDark=html.dataset.theme==='dark';
+  html.dataset.theme=isDark?'light':'dark';
+  themeBtn.textContent=isDark?'🌙':'☀️';
+});
+
+// TYPING
+const roles=['Junior DevOps Engineer','CI/CD Pipeline Builder','Cloud Infrastructure Engineer','Linux & Kubernetes Expert','Automation Enthusiast'];
+let ri=0,ci=0,del=false,tel=document.getElementById('typed-text');
+function type(){const cur=roles[ri];if(!del){tel.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,1800);return;}}else{tel.textContent=cur.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%roles.length;}}setTimeout(type,del?45:85);}
+type();
+
+// NAV ACTIVE
+const nav=document.getElementById('navbar'),navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+  let cur='';
+  document.querySelectorAll('[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal,.exp-item,.skill-card,.cert-card,.proj-card').forEach(el=>obs.observe(el));
+
+// SKILL BARS
+const bObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.querySelector('.skill-bar').style.width=x.target.dataset.pct+'%';bObs.unobserve(x.target);}});},{threshold:0.3});
+document.querySelectorAll('.skill-card').forEach(c=>bObs.observe(c));
+
+// STATS
+function animCount(el,target,dec=false){let s=0;const inc=target/112;const t=setInterval(()=>{s=Math.min(s+inc,target);el.textContent=dec?s.toFixed(1):Math.round(s);if(s>=target)clearInterval(t);},16);}
+const sObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('.stat-num').forEach(el=>{const t=parseFloat(el.dataset.target);animCount(el,t,el.dataset.target.includes('.'));});sObs.disconnect();}});},{threshold:0.5});
+sObs.observe(document.querySelector('.stats-bar'));
+
+// CERT FILTER
+document.querySelectorAll('.cert-filter').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.cert-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.cert-card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f));});});
+
+// CONTACT FORM
+function sendMessage(){
+  const name=document.getElementById('fname').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const subject=document.getElementById('fsubject').value.trim();
+  const msg=document.getElementById('fmessage').value.trim();
+  const status=document.getElementById('formStatus');
+  if(!name||!email||!msg){status.className='form-status error';status.textContent='⚠️ Please fill in all required fields.';return;}
+  if(!/\S+@\S+\.\S+/.test(email)){status.className='form-status error';status.textContent='⚠️ Please enter a valid email address.';return;}
+  const mailto=`mailto:thebilalwaheed@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Inquiry from '+name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+msg)}`;
+  window.location.href=mailto;
+  status.className='form-status success';status.textContent='✅ Opening your email client...';
+}
+
+// DOWNLOAD CV
+function downloadCV(e){
+  e.preventDefault();
+  const a=document.createElement('a');
+  a.href='#';
+  alert('📄 CV download ready!\n\nTo enable this: upload your CV PDF to your hosting and update the href in the downloadCV function with your file URL.');
+}
+</script>
+</body>
+</html>
