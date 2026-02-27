@@ -493,17 +493,36 @@ sObs.observe(document.querySelector('.stats-bar'));
 document.querySelectorAll('.cert-filter').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.cert-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.cert-card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f));});});
 
 // CONTACT FORM
-function sendMessage(){
+async function sendMessage(){
   const name=document.getElementById('fname').value.trim();
   const email=document.getElementById('femail').value.trim();
   const subject=document.getElementById('fsubject').value.trim();
   const msg=document.getElementById('fmessage').value.trim();
   const status=document.getElementById('formStatus');
+  const btn=document.querySelector('.contact-form .btn-primary');
   if(!name||!email||!msg){status.className='form-status error';status.textContent='⚠️ Please fill in all required fields.';return;}
   if(!/\S+@\S+\.\S+/.test(email)){status.className='form-status error';status.textContent='⚠️ Please enter a valid email address.';return;}
-  const mailto=`mailto:thebilalwaheed@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Inquiry from '+name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+msg)}`;
-  window.location.href=mailto;
-  status.className='form-status success';status.textContent='✅ Opening your email client...';
+  btn.textContent='⏳ Sending...';btn.disabled=true;
+  try{
+    const res=await fetch('https://formspree.io/f/mojnbvdp',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,subject:subject||'Portfolio Inquiry',message:msg})
+    });
+    if(res.ok){
+      status.className='form-status success';
+      status.textContent='✅ Message sent! Bilal will get back to you soon.';
+      document.getElementById('fname').value='';
+      document.getElementById('femail').value='';
+      document.getElementById('fsubject').value='';
+      document.getElementById('fmessage').value='';
+    } else {
+      status.className='form-status error';status.textContent='❌ Something went wrong. Please try again.';
+    }
+  } catch(e){
+    status.className='form-status error';status.textContent='❌ Network error. Please try again.';
+  }
+  btn.textContent='🚀 Send Message';btn.disabled=false;
 }
 
 // DOWNLOAD CV
